@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent Sandbox</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><span class="brand-icon">A</span><div><b>Agent Sandbox</b><small>REPLAY · TRAIN · EVALUATE</small></div></div><span class="pill"><i></i> LOCAL SIMULATION</span><div id="worker" role="status" aria-live="polite">Ready</div></header>
+<main><aside>
+<div class="section-title"><span>01 / EXPERIMENT</span><span class="subtle">v0.3</span></div>
+<label>Run name<input id="label" maxlength="100" value="My first experiment"></label>
+<label>Market data<select id="dataset"><option value="">Generated scenario</option></select></label>
+<div class="pair"><label>Scenario<select id="scenario"><option>trend</option><option>bear</option><option>choppy</option><option>crash</option><option>illiquid</option></select></label><label>Seed<input id="seed" type="number" min="0" value="42"></label></div>
+<div class="pair"><label>Sessions<input id="sessions" type="number" min="60" max="2000" value="240"></label><label>Evaluate on<select id="split"><option value="test">Test · final 20%</option><option value="validation">Validation · middle 20%</option><option value="train">Train · first 60%</option><option value="all">All · exploratory</option></select></label></div>
+<div class="pair"><label>Decision every (bars)<input id="decision_every" type="number" min="1" max="100" value="5"></label><label>Model-call budget<input id="max_model_calls" type="number" min="0" max="1000" value="60"></label></div>
+<p class="hint">Agents receive only data available at each simulated time. Generated scenarios use fictional symbols and news.</p>
+<div class="section-title"><span>02 / AGENTS</span></div><div id="agents"></div>
+<div class="section-title"><span>03 / OPTIONAL ADD-ON</span></div>
+<label class="toggle"><input id="trading_enabled" type="checkbox"><span><b>Algorithmic trading</b><small>Proposals → risk checks → simulated fills</small></span></label>
+<div id="trading-fields"><label>Trading policy<select id="strategy"><option value="momentum">Momentum baseline</option><option value="mean_reversion">Mean-reversion baseline</option><option value="buy_hold">Periodic equal-weight targets</option><option value="cash">Cash control</option><option value="trained">Trained statistical model</option></select></label><label>Trained model artifact<select id="trained_model"><option value="">Select after training</option></select></label>
+<details><summary>Portfolio and execution settings</summary><div class="pair"><label>Starting cash ($)<input id="cash" type="number" value="10000" min="100"></label><label>Max gross exposure<input id="max_gross" type="number" step=".05" value=".6" min=".01" max="1"></label></div><div class="pair"><label>Max per symbol<input id="max_position" type="number" step=".05" value=".25" min=".01" max="1"></label><label>Drawdown pause<input id="drawdown_stop" type="number" step=".01" value=".1" min=".001" max="1"></label></div><div class="pair"><label>Slippage (bps)<input id="slippage_bps" type="number" value="5" min="0"></label><label>Fee (bps)<input id="fee_bps" type="number" value="1" min="0"></label></div></details></div>
+<button id="run" class="primary">Run experiment <span>↗</span></button>
+<div class="section-title"><span>DATA & TRAINING</span></div><div class="button-row"><button id="generate">Save scenario</button><button id="train">Train model</button></div><button id="export" class="wide">Export split training datasets</button>
+<p class="hint">Training fits a small local statistical model. API model weights are unchanged. Import historical prices and news with the CLI; see README.md.</p>
+</aside><section class="workspace">
+<div class="page-heading"><div><p class="eyebrow">EXPERIMENT WORKSPACE</p><h1>Test the system.<br><span>Keep the evidence.</span></h1></div><div class="mode-note">Core: research + evaluation<br>Add-on: algorithmic trading</div></div>
+<div id="notice" class="notice" role="status">Choose a scenario and run your first experiment. No accounts or keys are needed for built-in agents.</div>
+<div class="workspace-top"><h2>Saved experiments <span id="run-count">0</span></h2><button id="compare">Compare selected</button></div>
+<div id="runs" class="run-list"><p class="muted">No saved runs yet.</p></div>
+<section id="comparison" hidden></section>
+<article id="detail"><div class="empty"><div class="orbit">↗</div><h2>A repeatable place to experiment</h2><p>Replay a market, inspect the research, then compare agents and policies on the same observations.</p><div class="stages"><span>Historical or generated data</span><span>As-of agent observations</span><span>Saved decisions & evaluation</span></div></div></article>
+<footer>SIMULATION ONLY · No brokerage connection · Generated results are software experiments, not evidence of a profitable strategy.</footer>
+</section></main></body></html>

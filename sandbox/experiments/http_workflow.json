@@ -1,0 +1,7 @@
+{
+  "workflow": "HTTP config -> token-authorized run -> background worker -> saved completed result",
+  "run_id": "20261119T180617-a6ae98b6",
+  "status": "completed",
+  "partial_fills_verified": true,
+  "visual_browser_test": "Not completed: remote browser could not connect to the local loopback server"
+}

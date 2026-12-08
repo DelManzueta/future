@@ -1,0 +1,16 @@
+{
+  "experiment": "BTC/USD retail taker falsification, v1",
+  "calibration_days": 7,
+  "evaluation_days": 14,
+  "fees": {"coinbase":"0.009","gemini":"0.012"},
+  "size_btc":"0.10",
+  "initial":{"coinbase":{"usd":"5000","btc":"0"},"gemini":{"usd":"0","btc":"0.10"}},
+  "latencies_ms":[50,150,400],
+  "base_latency_ms":150,
+  "flatten_delay_ms":250,
+  "max_book_age_ms":500,
+  "minimum_dual_coverage":"0.98",
+  "minimum_pairs":20,
+  "transfer_policy":"disabled; wait for reverse trades or remain depleted",
+  "live_execution":false
+}

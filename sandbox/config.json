@@ -1,0 +1,27 @@
+{
+  "label": "sandbox-baseline",
+  "trading_enabled": false,
+  "trained_model": null,
+  "scenario": "trend",
+  "seed": 42,
+  "sessions": 240,
+  "dataset": null,
+  "split": "test",
+  "cash": 10000,
+  "decision_every": 5,
+  "lookback": 20,
+  "max_position": 0.25,
+  "max_gross": 0.6,
+  "drawdown_stop": 0.1,
+  "slippage_bps": 5,
+  "fee_bps": 1,
+  "min_fee": 0.05,
+  "max_participation": 0.01,
+  "max_model_calls": 60,
+  "max_output_tokens": 3000,
+  "agents": {
+    "research": {"provider": "rules", "model": "", "strategy": "momentum"},
+    "trader": {"provider": "rules", "model": "", "strategy": "momentum"},
+    "reviewer": {"provider": "rules", "model": "", "strategy": "momentum"}
+  }
+}

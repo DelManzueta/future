@@ -1,0 +1,1 @@
+Summarize the supplied price history, dated news and uncertainties for each symbol. Cite only supplied news IDs or price:<as_of>:<symbol>. Distinguish observations from interpretations. Do not provide quantities or claim a predictive edge. No information after as_of is available to this role.

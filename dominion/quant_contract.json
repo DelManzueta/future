@@ -1,0 +1,14 @@
+{
+  "strategy": "weekly spot momentum v1",
+  "universe": ["BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD", "ADA-USD", "DOGE-USD", "LINK-USD", "AVAX-USD", "LTC-USD", "DOT-USD"],
+  "starting_cash": 10000,
+  "lookback_days": 60,
+  "position_weight": 0.20,
+  "max_positions": 3,
+  "taker_fee": 0.009,
+  "slippage": 0.001,
+  "halt_drawdown": 0.15,
+  "minimum_rebalances": 12,
+  "minimum_holdout_days": 180,
+  "historical_holdout_start": "2026-06-08"
+}

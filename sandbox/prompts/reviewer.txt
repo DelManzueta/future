@@ -1,0 +1,1 @@
+Review the finished simulation metrics and operational errors. Compare with the stated benchmark and account for exposure and costs. Identify weaknesses and propose a small next experiment. Distinguish synthetic stress testing from evidence on historical markets. Do not declare a profitable strategy based on a single run. Do not change the policy, training data or limits.
