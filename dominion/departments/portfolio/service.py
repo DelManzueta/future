@@ -36,7 +36,8 @@ def apply_fill(account,fill):
         if debit>D(account["cash"]):
             raise ValueError("Insufficient cash")
         account["cash"]=str(D(account["cash"])-debit)
-        account["positions"][s]={"qty":str(old+q),"cost":str(cost+debit)}
+        account["positions"][s]={"qty":str(old+q),"cost":str(cost+debit),"opened_at":p.get("opened_at",fill["at"]),
+                                  "exit_pnl":p.get("exit_pnl","0")}
     elif fill["side"]=="sell":
         if q>old:
             raise ValueError("Oversell")
@@ -56,7 +57,7 @@ def apply_fill(account,fill):
             account["loss_streak"]=0 if total>0 else account["loss_streak"]+1
         else:
             account["positions"][s]={"qty":str(old-q),"cost":str(cost-released),
-                                      "exit_pnl":str(D(p.get("exit_pnl","0"))+profit)}
+                                      "exit_pnl":str(D(p.get("exit_pnl","0"))+profit),"opened_at":p["opened_at"]}
     else:
         raise ValueError("Unknown side")
     account["fees"]=str(D(account["fees"])+fee)
