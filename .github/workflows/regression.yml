@@ -23,6 +23,12 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Compile Python sources
         run: python -m compileall -q dominion sandbox/simlab
+      - name: Integrated department CLI smoke checks
+        run: |
+          python -m dominion doctor
+          python -m dominion demo > /tmp/dominion-demo.json
+          python -m dominion.departments.research demo > /tmp/dominion-research-demo.json
+          python -c 'import json; r=json.load(open("/tmp/dominion-demo.json")); assert r["audit"]["status"]=="PASS" and r["synthetic"] and not r["live_execution"] and r["fills"]>0'
       - name: Synthetic observer and MCP smoke checks
         run: |
           python -m dominion.agents.arbitrageur --demo

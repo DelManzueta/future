@@ -78,3 +78,7 @@ The previous flat script paths have been replaced by Python module commands. Thi
 ## Research department
 
 See [Research and intelligence department](docs/RESEARCH_DEPARTMENT.md). Run `python3 -m dominion.departments.research demo` for the offline pipeline or `python3 -m dominion.departments.research once` for public-source collection. No orders are placed.
+
+## Integrated department runtime
+
+Start with the [Mac startup checklist](docs/STARTUP_CHECKLIST.md) and [department runtime guide](docs/DEPARTMENT_RUNTIME.md). `python3 -m dominion doctor`, `python3 -m dominion demo`, `python3 -m dominion worker --cycles 1`, and `python3 -m dominion audit --mode prospective_paper` run the integrated paper-only workflow. The existing standalone research and simulation experiments remain independently runnable. No live order execution exists.
