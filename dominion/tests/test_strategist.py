@@ -1,8 +1,8 @@
 import unittest
 from datetime import date, timedelta
 
-from market_replay import SYMBOLS, CRYPTO
-from strategist import replay
+from dominion.market_data.market_replay import SYMBOLS, CRYPTO
+from dominion.agents.strategist import replay
 
 
 def sample(count, rising=True):

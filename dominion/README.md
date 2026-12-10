@@ -4,17 +4,17 @@ Dominion is a paper-trading research project. Its first agent, the Arbitrageur, 
 
 ## Research and support
 
-Use the [research and support guide](RESEARCH_SUPPORT.md) for historical evidence briefs, feed diagnostics and the latency-aware four-balance paper experiment. The REST observer below is a connectivity and arithmetic check.
+Use the [research and support guide](docs/RESEARCH_SUPPORT.md) for historical evidence briefs, feed diagnostics and the latency-aware four-balance paper experiment. The REST observer below is a connectivity and arithmetic check.
 
 ## Run on Windows
 
 Install Python 3.11 or newer. In Git Bash or PowerShell, run:
 
 ```sh
-git clone https://github.com/DelManzueta/dominion.git
-cd dominion
-py arbitrageur.py --demo
-py arbitrageur.py
+git clone https://github.com/DelManzueta/future.git
+cd future
+py -m dominion.agents.arbitrageur --demo
+py -m dominion.agents.arbitrageur
 ```
 
 The demo uses invented quotes to demonstrate how costs can erase a visible gap. The second command takes one live snapshot from each exchange. No keys, accounts, packages, or AI subscriptions are required. On macOS or Linux use python3 in place of py.
@@ -22,7 +22,7 @@ The demo uses invented quotes to demonstrate how costs can erase a visible gap. 
 To observe for roughly five minutes, with five seconds between completed samples:
 
 ```sh
-py arbitrageur.py --samples 60 --interval 5 --journal observations.jsonl
+py -m dominion.agents.arbitrageur --samples 60 --interval 5 --journal observations.jsonl
 ```
 
 Each line in the optional journal records one observation, including input books, request times, cost assumptions, and both directional results or a data error. Restarting appends new observations. Ctrl+C stops the run.
@@ -42,7 +42,7 @@ CANDIDATE means the estimated net exceeds zero. PASS means it does not. SKIP mea
 The defaults are illustrative: 90 basis points for Coinbase Advanced US retail, 120 for Gemini ActiveTrader, 5 per leg for adverse execution, and 5 on the purchase value for rebalancing. One basis point is 0.01%. Replace the examples with your applicable fee tiers and run sensitivity checks:
 
 ```sh
-py arbitrageur.py --size 0.005 --coinbase-fee-bps 90 --gemini-fee-bps 120 --execution-bps 10 --rebalance-bps 8
+py -m dominion.agents.arbitrageur --size 0.005 --coinbase-fee-bps 90 --gemini-fee-bps 120 --execution-bps 10 --rebalance-bps 8
 ```
 
 The agent requests the books concurrently and skips slow requests or widely separated arrivals. Those checks measure local timing. Snapshots can still contain stale exchange data or disappear before execution. This version assumes available cash and BTC at the respective venues. It places no orders and does not maintain balances.
@@ -57,3 +57,20 @@ Start with the demo. Independently reproduce its two directional estimates, then
 - [Gemini current order book](https://developer.gemini.com/trading/rest-api/market-data/get-current-order-book)
 - [Coinbase fee tiers](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/advanced-trade-fees)
 - [Gemini API fee tiers](https://www.gemini.com/fees/activetrader-fee-schedule)
+
+## Current folder layout
+
+Run the module commands from the `future/` repository root. On macOS use `python3` rather than `py`.
+
+- `agents/`: existing analyst, arbitrageur, opportunist, strategist, research and support roles.
+- `market_data/`: market replay, book health and public-data capture.
+- `quant/`: deterministic quant and risk review.
+- `simulation/`: paper-pair accounting.
+- `contracts/`: unchanged evaluation and quant JSON contracts.
+- `integrations/`: read-only MCP implementation; `dominion_mcp.py` remains a compatibility launcher.
+- `docs/`: existing role and operation guides.
+- `tests/`: existing offline test suite.
+
+Run tests from the repository root: `python3 -m unittest discover -s dominion/tests -t . -v`.
+
+The previous flat script paths have been replaced by Python module commands. This is an organization-only refactor, not a new trading feature.

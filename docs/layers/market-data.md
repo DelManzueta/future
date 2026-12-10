@@ -6,7 +6,7 @@ A collector records what Dominion could actually know at a decision time. A late
 
 ## Setup and implementation
 
-Start with the existing BTC observer: from the repository root run `(cd dominion && python3 arbitrageur.py --demo)`. Then run the same command without `--demo` for a public snapshot. For streaming capture, install the pinned dependency from dominion/RESEARCH_SUPPORT.md in a virtual environment.
+Start with the existing BTC observer: from the repository root run `python3 -m dominion.agents.arbitrageur --demo`. Then run the same command without `--demo` for a public snapshot. For streaming capture, install the pinned dependency from dominion/docs/RESEARCH_SUPPORT.md in a virtual environment.
 
 ## Inputs and outputs
 

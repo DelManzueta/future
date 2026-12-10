@@ -6,7 +6,7 @@ Dominion runs three deterministic roles in order. Data Research checks each mark
 
 ```powershell
 git pull
-py quant_team.py --end 2026-12-08
+py -m dominion.quant.quant_team --end 2026-12-08
 ```
 
 The report is JSON. The exclusive end date makes a run reproducible against the same provider history. The contract hash identifies the rules and universe. The historical test can change if the provider revises its candles. Keep the specific Git commit with any report used for review.

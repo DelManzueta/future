@@ -4,12 +4,12 @@ Replay US stocks, stock-market ETFs, and crypto one completed day at a time. The
 
 ## Run on Windows
 
-From the Dominion checkout in Git Bash:
+From the future repository root:
 
 ```sh
 git pull
-py market_replay.py summary --end 2026-12-07
-py market_replay.py replay --end 2026-12-07 > market-days.jsonl
+py -m dominion.market_data.market_replay summary --end 2026-12-07
+py -m dominion.market_data.market_replay replay --end 2026-12-07 > market-days.jsonl
 ```
 
 Each line is a JSON object for a single historical date. In older Windows PowerShell, use Git Bash for the redirection above to produce a UTF-8 file. Omit --end for a rolling two-year window. Add --delay 0.25 to watch four days per second, --cache PATH to choose the download folder, or --refresh to replace that window's cache after a successful download. The default cache is .dominion/history in your user home directory. Preserve the CSV for reproducible runs because providers can revise history.

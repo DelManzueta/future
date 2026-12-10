@@ -8,8 +8,8 @@ from collections import deque
 from datetime import date, timedelta, datetime, timezone
 from pathlib import Path
 
-from market_replay import CRYPTO, SYMBOLS
-from opportunist import read_jsonl
+from dominion.market_data.market_replay import CRYPTO, SYMBOLS
+from dominion.agents.opportunist import read_jsonl
 
 START = 10000.0
 LOOKBACK = 63
@@ -91,7 +91,7 @@ def replay(stream, emit=lambda row: None):
 
 
 def main():
-    from market_replay import events, load_window
+    from dominion.market_data.market_replay import events, load_window
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--input", type=Path, help="Market replay JSONL")

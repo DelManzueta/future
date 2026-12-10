@@ -10,7 +10,7 @@ from pathlib import Path
 
 from websockets.asyncio.client import connect
 
-CONTRACT = Path(__file__).with_name("eval_contract.json")
+CONTRACT = (Path(__file__).resolve().parents[1] / "contracts" / "eval_contract.json")
 FEEDS = {
     "coinbase": ("wss://advanced-trade-ws.coinbase.com", [
         {"type":"subscribe","product_ids":["BTC-USD"],"channel":channel}
@@ -30,7 +30,7 @@ async def record(path, seconds):
                    (time.monotonic_ns(),time.time_ns(),venue,session,kind,raw))
 
     async def feed(venue):
-        from book_health import Book, BadBook
+        from dominion.market_data.book_health import Book, BadBook
         url, messages = FEEDS[venue]
         backoff = 1
         while True:

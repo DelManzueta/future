@@ -7,10 +7,10 @@ from collections import Counter
 from decimal import Decimal as D, DecimalException
 from pathlib import Path
 
-from book_health import Book
-from paper_pair import Scenario
+from dominion.market_data.book_health import Book
+from dominion.simulation.paper_pair import Scenario
 
-CONTRACT = Path(__file__).with_name("eval_contract.json")
+CONTRACT = (Path(__file__).resolve().parents[1] / "contracts" / "eval_contract.json")
 VENUES = ("coinbase","gemini")
 
 

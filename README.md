@@ -9,7 +9,7 @@ Future brings Dominion's crypto research agents together with the trading-sandbo
 
 ## Quick start
 
-Both components use Python 3.11+ and have separate instructions. Start with each component's README. Trading Sandbox starts at `http://127.0.0.1:8765`; Dominion's commands run from its own folder.
+Both components use Python 3.11+ and have separate instructions. Start with each component's README. Trading Sandbox starts at `http://127.0.0.1:8765`; Dominion's module commands run from the repository root.
 
 ## Safety and evidence
 

@@ -1,8 +1,8 @@
 import unittest
 from datetime import date
 
-from analyst import observations, report
-from test_opportunist import fixture
+from dominion.agents.analyst import observations, report
+from dominion.tests.test_opportunist import fixture
 
 
 class AnalystTests(unittest.TestCase):
