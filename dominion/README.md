@@ -74,3 +74,7 @@ Run the module commands from the `future/` repository root. On macOS use `python
 Run tests from the repository root: `python3 -m unittest discover -s dominion/tests -t . -v`.
 
 The previous flat script paths have been replaced by Python module commands. This is an organization-only refactor, not a new trading feature.
+
+## Research department
+
+See [Research and intelligence department](docs/RESEARCH_DEPARTMENT.md). Run `python3 -m dominion.departments.research demo` for the offline pipeline or `python3 -m dominion.departments.research once` for public-source collection. No orders are placed.
