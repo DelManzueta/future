@@ -11,15 +11,15 @@ Build one local application that Del can run from his own repository. Use Python
 
 | Component | Proposed choice | Implementation responsibility |
 |---|---|---|
-| Host | Personal Windows 11 x64 machine, Python 3.11, Git Bash | Start locally. Use a machine that stays awake for continuous capture. Record downtime explicitly. |
+| Host | Personal Mac, macOS Sonoma 14+, Python 3.11+, Terminal | Start locally. Use a machine that stays awake for continuous capture. Record downtime explicitly. |
 | Dashboard | React, TypeScript, RSBuild, npm lockfile | Daily briefing, agent queue, feed health, separate paper accounts, run detail, specialist trials and spending. Compile static assets once and serve from the same origin as the API. |
 | API | FastAPI, Uvicorn, Pydantic v2 | Local HTTP on 127.0.0.1:8780. Validate requests and responses. Use generated OpenAPI types in the frontend. |
 | Worker | Python asyncio, sqlite3, httpx, existing recorder dependencies | Persist jobs before dispatch. Keep collector I/O separate from blocking inference and replay. Start with one concurrent model call. |
-| Scheduler | Persistent jobs with UTC due times, Windows Task Scheduler at login for pilot | One scheduler owns each periodic job. Use venue calendars for options and continuous time for crypto. For unattended operation, configure and test a service or startup task across reboot. |
+| Scheduler | Persistent jobs with UTC due times, macOS launchd LaunchAgent at login for pilot | One scheduler owns each periodic job. Use venue calendars for options and continuous time for crypto. For unattended operation, configure and test a service or startup task across reboot. |
 | Storage | SQLite on local SSD, WAL mode, foreign keys, versioned SQL migrations | Operational records and ledger in one DB. Keep high-volume captures in rotated files, indexed by time range and checksum. Back up with SQLite's backup API. |
 | AI | Ollama local HTTP, Qwen3 4B as first benchmark | Bind to loopback, record installed model digest and use schema-constrained responses. Reuse the sandbox adapter where its validation contract fits. |
 | Screenshot intake | Local Tesseract OCR plus confirmation of uncertain fields | Preserve original message time and submission time separately. Treat strikes, dates, decimals and contract symbols as critical fields. |
-| Tests and delivery | Existing unittest suites, pytest integration fixtures, Playwright smoke test, GitHub Actions | Lock Python and JS dependencies, test on Windows, replay fixtures offline, reserve live-feed checks for an explicit smoke run. |
+| Tests and delivery | Existing unittest suites, pytest integration fixtures, Playwright smoke test, GitHub Actions | Lock Python and JS dependencies, test on macOS, replay fixtures offline, reserve live-feed checks for an explicit smoke run. |
 
 **Pilot sizing assumptions.** Start on an existing 16 GB RAM machine with an SSD and one inference slot. Reserve 20 GB free for installation and short fixtures as a planning allowance. The Qwen3 4B artifact is about 2.5 GB. Runtime memory depends on context and concurrency. Measure memory, extraction accuracy, queue delay and response latency on Del's actual host before choosing a larger model or buying a GPU. Budget capture disk separately using observed bytes/hour × capture hours × retention days, plus headroom. [Ollama model card](https://ollama.com/library/qwen3:4b)
 
@@ -83,13 +83,13 @@ Use a same-origin dashboard, loopback-only binding, local session authentication
 
 ## 6. Repository and launch
 
-Keep existing dominion/ and sandbox/ entry points working. Proposed additions: app/api/ for routes, app/worker/ for queue and dispatch, app/agents/ for prompts and schemas, app/adapters/ for model and data providers, app/db/migrations/ for storage, web/ for the UI and scripts/start.ps1 for the local launcher. Keep generated state under a configurable per-user data directory. The existing MCP bridge can expose research to another client later.
+Keep existing dominion/ and sandbox/ entry points working. Proposed additions: app/api/ for routes, app/worker/ for queue and dispatch, app/agents/ for prompts and schemas, app/adapters/ for model and data providers, app/db/migrations/ for storage, web/ for the UI and scripts/start.sh for the local launcher. Keep generated state under a configurable per-user data directory. The existing MCP bridge can expose research to another client later.
 
-**Commands available now**, from a checkout of future in Windows Git Bash:
+**Commands available now**, from a checkout of future in macOS Terminal:
 
 ```bash
-(cd dominion && py -3.11 arbitrageur.py --demo)
-(cd sandbox && py -3.11 -m simlab ui)
+(cd dominion && python3 arbitrageur.py --demo)
+(cd sandbox && python3 -m simlab ui)
 ```
 
 **Local model setup**, when ready to download and test it:
@@ -112,3 +112,14 @@ The proposed launcher will verify Python, database migrations, disk space and lo
 | 5. Unattended operation | Scheduling, health, backups, trials and daily brief | Simulate disconnect, worker failure, model outage and exhausted cloud budget. Restore a backup and reconcile balances. Run one specialist trial with a recorded baseline. |
 
 **First engineering ticket:** Wrap the existing quant run as a background job and make its report reopenable by ID. Then give the local lead read access to that single report and its evidence. This tests the architecture end to end before adding additional feeds or agents.
+
+## Layer guides
+
+Each new layer gets a Markdown guide covering its purpose, setup, implementation, inputs, outputs and acceptance check.
+
+- [Local AI on Mac](docs/layers/local-ai.md)
+- [Market data and alert intake](docs/layers/market-data.md)
+- [Research, risk and paper execution](docs/layers/research-execution.md)
+- [Dashboard and API](docs/layers/dashboard-api.md)
+- [Storage, worker and scheduling](docs/layers/storage-worker.md)
+- [Optional cloud review](docs/layers/cloud-review.md)
