@@ -40,9 +40,9 @@ The existing sandbox and most Dominion scripts use the standard library; the str
 From the repository root with the environment active:
 
 ```sh
-(cd dominion && python -m unittest discover -v)
+python -m unittest discover -s dominion/tests -t . -v
 (cd sandbox && python -m unittest discover -s tests -v)
-(cd dominion && python arbitrageur.py --demo)
+python -m dominion.agents.arbitrageur --demo
 (cd sandbox && python -m simlab run --trading --scenario crash --seed 42 --strategy momentum)
 ```
 
@@ -53,11 +53,11 @@ Optional explicit network smoke test (public market data, no keys or orders):
 ```sh
 mkdir -p "$HOME/.dominion/captures"
 capture="$HOME/.dominion/captures/smoke-$(date +%Y%m%d-%H%M%S).db"
-(cd dominion && python capture_books.py "$capture" --seconds 600)
-(cd dominion && python support.py "$capture")
+python -m dominion.market_data.capture_books "$capture" --seconds 600
+python -m dominion.agents.support "$capture"
 ```
 
-Check trusted overlap, gaps, timing and disk usage. A ten-minute capture is not a qualifying profitability experiment. See [research and support](../../dominion/RESEARCH_SUPPORT.md).
+Check trusted overlap, gaps, timing and disk usage. A ten-minute capture is not a qualifying profitability experiment. See [research and support](../../dominion/docs/RESEARCH_SUPPORT.md).
 
 ## 4. Ten logical modules
 
@@ -65,13 +65,13 @@ Proposed paths are under a new shared `app/engine/` package at the repository ro
 
 | Proposed module | Why it exists / responsibility | Inputs → outputs | Existing code to review |
 |---|---|---|---|
-| `collector.py` | Retrieve permitted market observations, handle reconnects, record arrival times | Source config → raw records, heartbeat, gap events | `dominion/capture_books.py`, `arbitrageur.py`, `market_replay.py` |
-| `validator.py` | Reject unusable records before any calculation | Raw record, previous sequence, cutoff → accepted observation or incident | `dominion/book_health.py`, `support.py`, `sandbox/simlab/data.py` |
+| `collector.py` | Retrieve permitted market observations, handle reconnects, record arrival times | Source config → raw records, heartbeat, gap events | `dominion/market_data/capture_books.py`, `dominion/agents/arbitrageur.py`, `dominion/market_data/market_replay.py` |
+| `validator.py` | Reject unusable records before any calculation | Raw record, previous sequence, cutoff → accepted observation or incident | `dominion/market_data/book_health.py`, `dominion/agents/support.py`, `sandbox/simlab/data.py` |
 | `storage.py` | Provide consistent as-of reads and atomic writes | Observations/jobs/ledger events → IDs, persisted state | Recorder SQLite, sandbox run artifacts; common DB proposed |
-| `quant_engine.py` | Compute repeatable returns, volatility, correlations, spread and cost estimates | Validated time series and config → versioned metrics | `dominion/quant.py`, `quant_team.py`, `analyst.py` |
-| `strategy_engine.py` | Turn eligible evidence and fixed policy into a candidate, or no action | Metrics, policy, evidence IDs → proposal | `dominion/strategist.py`, `opportunist.py`, `sandbox/simlab/agents.py` |
-| `backtest_engine.py` | Replay decisions chronologically and compare with benchmarks | Frozen data, strategy, costs, seed → run report | `dominion/market_replay.py`, `paper_pair.py`, `sandbox/simlab/engine.py` |
-| `risk_engine.py` | Independently enforce permitted instrument, cash, exposure, age, liquidity and drawdown limits | Proposal, quote, account, policy → allow/resize/reject with reason | `dominion/paper_pair.py`, `sandbox/simlab/addons/trading/broker.py` |
+| `quant_engine.py` | Compute repeatable returns, volatility, correlations, spread and cost estimates | Validated time series and config → versioned metrics | `dominion/quant/quant.py`, `dominion/quant/quant_team.py`, `dominion/agents/analyst.py` |
+| `strategy_engine.py` | Turn eligible evidence and fixed policy into a candidate, or no action | Metrics, policy, evidence IDs → proposal | `dominion/agents/strategist.py`, `dominion/agents/opportunist.py`, `sandbox/simlab/agents.py` |
+| `backtest_engine.py` | Replay decisions chronologically and compare with benchmarks | Frozen data, strategy, costs, seed → run report | `dominion/market_data/market_replay.py`, `dominion/simulation/paper_pair.py`, `sandbox/simlab/engine.py` |
+| `risk_engine.py` | Independently enforce permitted instrument, cash, exposure, age, liquidity and drawdown limits | Proposal, quote, account, policy → allow/resize/reject with reason | `dominion/simulation/paper_pair.py`, `sandbox/simlab/addons/trading/broker.py` |
 | `paper_broker.py` | Model fills, partial fills, fees, slippage and atomic cash/position movements | Approved intent plus eligible quote → simulated fill or skip and ledger events | Same paper-pair and sandbox broker; keep instrument-specific accounting separate |
 | `ai_bridge.py` | Provide bounded evidence to local Ollama and validate structured output | Role, prompt version, as-of records → explanation/proposal or review | `sandbox/simlab/agents.py`, read-only `dominion/dominion_mcp.py` (MCP is a separate interface) |
 | `orchestrator.py` | Schedule, claim, retry and monitor persisted jobs | Job ID, due time, role, payload → completed result, follow-up or failure | On-demand runners exist; persistent common worker is proposed |

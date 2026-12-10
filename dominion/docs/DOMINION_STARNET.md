@@ -13,7 +13,7 @@ Windows example:
   "mcpServers": {
     "dominion": {
       "command": "C:\\Users\\YOUR_NAME\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
-      "args": ["C:\\Users\\YOUR_NAME\\Documents\\GitHub\\dominion\\dominion_mcp.py"]
+      "args": ["C:\\Users\\YOUR_NAME\\Documents\\GitHub\\future\\dominion\\dominion_mcp.py"]
     }
   }
 }

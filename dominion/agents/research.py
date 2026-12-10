@@ -5,7 +5,7 @@ import statistics
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from market_replay import CRYPTO, SYMBOLS, load_window
+from dominion.market_data.market_replay import CRYPTO, SYMBOLS, load_window
 
 
 def brief(rows, day):

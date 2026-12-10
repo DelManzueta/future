@@ -4,18 +4,18 @@ The Opportunist proposes long trades when a stock, ETF, or cryptocurrency closes
 
 ## Run on Windows
 
-From the Dominion repository in Git Bash or PowerShell with Python 3.11 or newer:
+From the future repository root in Git Bash or PowerShell with Python 3.11 or newer:
 
 ```sh
 git pull
-py opportunist.py --end 2026-12-07 --ledger opportunist-run.jsonl
+py -m dominion.agents.opportunist --end 2026-12-07 --ledger opportunist-run.jsonl
 ```
 
 The terminal prints a summary. The new ledger contains proposal, paper_entry, paper_exit and cancel events joined by proposal ID. Use a new filename for each run, or omit --ledger for a summary only. To use the JSONL previously exported by market_replay.py, run:
 
 ```sh
-py opportunist.py --input market-days.jsonl
-py -m unittest -v test_opportunist
+py -m dominion.agents.opportunist --input market-days.jsonl
+py -m unittest -v dominion.tests.test_opportunist
 ```
 
 With no arguments, the agent uses Dominion's rolling two-year market replay and its local cache. Equity lookbacks and holding periods count trading sessions. Crypto counts calendar days.

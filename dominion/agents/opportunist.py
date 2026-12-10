@@ -7,7 +7,7 @@ from collections import Counter, deque
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
-from market_replay import CRYPTO, SYMBOLS, events, load_window
+from dominion.market_data.market_replay import CRYPTO, SYMBOLS, events, load_window
 
 LOOKBACK = 20
 MAX_BARS = 10

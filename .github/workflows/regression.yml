@@ -1,0 +1,42 @@
+name: Regression tests
+on:
+  push:
+    branches: [main, 'refactor/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dominion regression suite
+        run: python -m unittest discover -s dominion/tests -t . -v
+      - name: Sandbox regression suite
+        working-directory: sandbox
+        run: python -m unittest discover -s tests -v
+      - name: Compile Python sources
+        run: python -m compileall -q dominion sandbox/simlab
+      - name: Synthetic observer and MCP smoke checks
+        run: |
+          python -m dominion.agents.arbitrageur --demo
+          python - <<'PY'
+          import json, subprocess, sys
+          requests = [
+              {"jsonrpc":"2.0","id":1,"method":"initialize","params":{}},
+              {"jsonrpc":"2.0","id":2,"method":"tools/list"},
+              {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"dominion_read_contract","arguments":{}}},
+          ]
+          run = subprocess.run([sys.executable, "dominion/dominion_mcp.py"], input="\n".join(map(json.dumps, requests))+"\n", text=True, capture_output=True, check=True, timeout=15)
+          replies = [json.loads(line) for line in run.stdout.splitlines()]
+          assert [r["id"] for r in replies] == [1,2,3], replies
+          assert len(replies[1]["result"]["tools"]) == 4, replies
+          assert replies[2]["result"]["isError"] is False, replies
+          assert len(replies[2]["result"]["structuredContent"]["universe"]) == 10, replies
+          PY

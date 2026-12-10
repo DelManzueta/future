@@ -8,9 +8,9 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from market_replay import events, load_window
-from opportunist import audit, read_jsonl
-from strategist import START, replay
+from dominion.market_data.market_replay import events, load_window
+from dominion.agents.opportunist import audit, read_jsonl
+from dominion.agents.strategist import START, replay
 
 DAY = timedelta(days=1)
 

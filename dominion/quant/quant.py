@@ -1,7 +1,7 @@
 """Dominion Quant: weekly, long-only spot crypto momentum in a paper portfolio."""
 from collections import deque
 from dataclasses import dataclass
-from market_replay import DAY
+from dominion.market_data.market_replay import DAY
 
 
 @dataclass

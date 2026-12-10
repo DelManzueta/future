@@ -3,8 +3,8 @@ import json
 import unittest
 from datetime import date, timedelta
 
-from market_replay import CRYPTO
-from opportunist import audit
+from dominion.market_data.market_replay import CRYPTO
+from dominion.agents.opportunist import audit
 
 
 def fixture(closes):

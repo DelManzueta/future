@@ -4,11 +4,11 @@ from datetime import date,timedelta
 from decimal import Decimal as D
 from types import SimpleNamespace
 
-from book_health import Book, BadBook
-from market_replay import SYMBOLS
-from paper_pair import Scenario
-from research import brief
-from support import CONTRACT
+from dominion.market_data.book_health import Book, BadBook
+from dominion.market_data.market_replay import SYMBOLS
+from dominion.simulation.paper_pair import Scenario
+from dominion.agents.research import brief
+from dominion.agents.support import CONTRACT
 
 
 def fixture(bid, ask):

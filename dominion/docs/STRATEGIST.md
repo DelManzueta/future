@@ -4,13 +4,13 @@ The Strategist decides which single asset a $10,000 paper account should hold, i
 
 ## Run on Windows
 
-From the Dominion checkout with Python 3.11 or newer:
+From the future repository root with Python 3.11 or newer:
 
 ```sh
 git pull
-py strategist.py --end 2026-12-07
-py strategist.py --input market-days.jsonl --decisions
-py -m unittest -v test_strategist
+py -m dominion.agents.strategist --end 2026-12-07
+py -m dominion.agents.strategist --input market-days.jsonl --decisions
+py -m unittest -v dominion.tests.test_strategist
 ```
 
 Omit the end date to use the rolling two-year window. Use --decisions with either input mode to print dated allocations, momentum scores, purchases and sales before the account summary.

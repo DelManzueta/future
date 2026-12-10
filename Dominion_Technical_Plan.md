@@ -83,12 +83,12 @@ Use a same-origin dashboard, loopback-only binding, local session authentication
 
 ## 6. Repository and launch
 
-Keep existing dominion/ and sandbox/ entry points working. Proposed additions: app/api/ for routes, app/worker/ for queue and dispatch, app/agents/ for prompts and schemas, app/adapters/ for model and data providers, app/db/migrations/ for storage, web/ for the UI and scripts/start.sh for the local launcher. Keep generated state under a configurable per-user data directory. The existing MCP bridge can expose research to another client later.
+Keep Dominion and sandbox independently runnable; Dominion commands now use package module paths from the repository root, and the existing StarNet MCP launcher remains compatible. Proposed additions: app/api/ for routes, app/worker/ for queue and dispatch, app/agents/ for prompts and schemas, app/adapters/ for model and data providers, app/db/migrations/ for storage, web/ for the UI and scripts/start.sh for the local launcher. Keep generated state under a configurable per-user data directory. The existing MCP bridge can expose research to another client later.
 
 **Commands available now**, from a checkout of future in macOS Terminal:
 
 ```bash
-(cd dominion && python3 arbitrageur.py --demo)
+python3 -m dominion.agents.arbitrageur --demo
 (cd sandbox && python3 -m simlab ui)
 ```
 

@@ -9,10 +9,10 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from market_replay import DAY, history
-from quant import replay
+from dominion.market_data.market_replay import DAY, history
+from dominion.quant.quant import replay
 
-CONTRACT = Path(__file__).with_name("quant_contract.json")
+CONTRACT = (Path(__file__).resolve().parents[1] / "contracts" / "quant_contract.json")
 
 
 def verify_data(groups, universe, start, end):

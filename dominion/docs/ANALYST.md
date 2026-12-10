@@ -4,11 +4,11 @@ The Analyst reads completed Dominion replay days and creates a daily Markdown re
 
 ## Windows quick start
 
-From the Dominion checkout:
+From the future repository root:
 
 ```sh
 git pull
-py analyst.py --as-of 2026-12-06 --output daily-2026-12-06.md
+py -m dominion.agents.analyst --as-of 2026-12-06 --output daily-2026-12-06.md
 ```
 
 The date is inclusive and uses UTC. Omit it to report on the last completed UTC day. Leave out --output to print the report. A named output file must be new.
@@ -16,8 +16,8 @@ The date is inclusive and uses UTC. Omit it to report on the last completed UTC 
 To compare several report dates from a fixed research window, pass the same exported replay each time:
 
 ```sh
-py analyst.py --input market-days.jsonl --as-of 2026-12-04
-py analyst.py --input market-days.jsonl --as-of 2026-12-05
+py -m dominion.agents.analyst --input market-days.jsonl --as-of 2026-12-04
+py -m dominion.agents.analyst --input market-days.jsonl --as-of 2026-12-05
 ```
 
 With --input alone, the report uses the last day in the file. With no input file, the Analyst loads the two-year window ending on the report date. Moving that window also moves the strategies' warm-up period. Each daily change shown in one report uses the same start date for both valuations.
@@ -35,7 +35,7 @@ The Arbitrageur observes quoted opportunities. A candidate can recur across samp
 ## Verification
 
 ```sh
-py -m unittest discover -v
+py -m unittest discover -s dominion/tests -t . -v
 ```
 
 On the December 6, 2026 replay the Strategist held AAPL at $10,649.04. Its Sunday change was $0.00, while its benchmark gained $134.34. The Opportunist had no exits that day and cumulative closed P&L of −$80.97. Cached prices and the equivalent exported replay produced identical reports.

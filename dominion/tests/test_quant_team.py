@@ -2,8 +2,8 @@ import json
 import unittest
 from datetime import date
 
-from quant import DAY, replay
-from quant_team import CONTRACT, risk_review, verify_data
+from dominion.quant.quant import DAY, replay
+from dominion.quant.quant_team import CONTRACT, risk_review, verify_data
 
 
 class QuantTeamTests(unittest.TestCase):
