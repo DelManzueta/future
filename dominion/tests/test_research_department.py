@@ -73,3 +73,23 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertTrue(errors)
         self.assertEqual(rows[0]["publisher"],"federal_reserve")
+
+    def test_market_freshness_and_snapshot_identity(self):
+        a=p.market_record("SOL-USD",RAW,AT)
+        b=p.market_record("SOL-USD",RAW,LATER)
+        self.assertNotEqual(a["id"],b["id"])
+        report=analyze([a,b],LATER,{})
+        self.assertEqual(report["market"][0]["evidence_id"],b["id"])
+        stale=(datetime.fromisoformat(LATER)+timedelta(minutes=16)).isoformat()
+        self.assertEqual(analyze([a,b],stale,{})["market_symbols"],[])
+    def test_real_reports_inbox_and_synthetic_exclusion(self):
+        for synthetic in (False,True):
+            self.store.enqueue("market:"+str(synthetic),"market",AT)
+            row=p.market_record("SOL-USD",RAW,AT,synthetic)
+            while run_one(self.store,clock=lambda:LATER,collectors={"market":lambda:([row],[])}):
+                pass
+        for recipient in ("crypto","stocks"):
+            reports=self.store.inbox(recipient,LATER)
+            self.assertEqual(len(reports),1)
+            self.assertFalse(reports[0]["report"]["synthetic"])
+            self.assertEqual(self.store.inbox(recipient,AT),[])

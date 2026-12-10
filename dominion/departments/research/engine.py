@@ -13,19 +13,21 @@ def schedule(store, at):
 
 def analyze(rows, cutoff, coverage, validated=False):
     cutoff = providers.stamp(cutoff)
-    rows = [r for r in rows if providers.stamp(r["available_at"]) <= cutoff]
+    rows = sorted((r for r in rows if providers.stamp(r["available_at"]) <= cutoff), key=lambda r:(r["available_at"],r["id"]))
     market = {}
-    headlines, web_changes, social = [], [], []
+    headlines, web_changes, social = [], [], {}
     for r in rows:
         p = r["payload"]
         if r["kind"] == "market":
-            market[p["symbol"]] = r
+            if datetime.fromisoformat(cutoff)-datetime.fromisoformat(r["available_at"]) <= timedelta(minutes=15):
+                market[p["symbol"]] = r
         elif r["kind"] == "news":
             headlines.append(r)
         elif r["kind"] == "web":
             web_changes.append(r)
         elif r["kind"] == "social":
-            social.append(r)
+            if datetime.fromisoformat(cutoff)-datetime.fromisoformat(r["available_at"]) <= timedelta(minutes=45):
+                social[(r["publisher"],p["symbol"])] = r
     moves = []
     for symbol, r in sorted(market.items()):
         p = r["payload"]
@@ -41,7 +43,7 @@ def analyze(rows, cutoff, coverage, validated=False):
             "publishers":publishers,"market":[{"evidence_id":r["id"],**r["payload"]} for r in market.values()],
             "hypotheses":moves,"news":[{"evidence_id":r["id"],**r["payload"]} for r in headlines[-25:]],
             "web":[{"evidence_id":r["id"],**r["payload"]} for r in web_changes[-5:]],
-            "social":[{"evidence_id":r["id"],**r["payload"]} for r in social[-30:]],
+            "social":[{"evidence_id":r["id"],**r["payload"]} for r in list(social.values())[-30:]],
             "evidence":[{"id":r["id"],"publisher":r["publisher"],"url":r["url"],"available_at":r["available_at"]} for r in rows],
             "recipients":["crypto","stocks"],"trade_authorized":False,
             "limitations":["3% absolute move is an uncalibrated investigation trigger, not a trading signal",
@@ -69,5 +71,9 @@ def run_one(store, social_path=None, clock=providers.now, collectors=None):
             raise ValueError("Unknown research role")
     except Exception as exc:
         # A stale worker is not allowed to overwrite a recovered lease.
-        store.finish(job,clock(),errors=[f"{type(exc).__name__}: research job failed"])
+        try:
+            store.finish(job,clock(),errors=[f"{type(exc).__name__}: research job failed"])
+        except ValueError:
+            # Lease expired/reclaimed; the next claim will recover it.
+            pass
     return True

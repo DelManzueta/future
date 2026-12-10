@@ -25,9 +25,10 @@ def demo():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=("roles","demo","once","worker","report"))
+    p.add_argument("command", choices=("roles","demo","once","worker","report","inbox"))
     p.add_argument("--db",type=Path,default=Path.home()/".dominion"/"research.sqlite")
     p.add_argument("--social-file",type=Path)
+    p.add_argument("--department",choices=("crypto","stocks"),default="crypto")
     args=p.parse_args()
     if args.command=="roles":
         print(json.dumps({k:vars(v) for k,v in ROLES.items()},indent=2))
@@ -38,6 +39,9 @@ def main():
     args.db.parent.mkdir(parents=True,exist_ok=True)
     store=Store(args.db)
     try:
+        if args.command=="inbox":
+            print(json.dumps(store.inbox(args.department,providers.now()),indent=2))
+            return
         if args.command=="report":
             print(json.dumps(store.latest_report() or {"status":"no_report"},indent=2))
             return

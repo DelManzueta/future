@@ -17,6 +17,10 @@ CREATE TABLE IF NOT EXISTS evidence(
 CREATE TABLE IF NOT EXISTS reports(
  job_id TEXT PRIMARY KEY, cutoff TEXT NOT NULL, body TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS inbox(
+ recipient TEXT NOT NULL, job_id TEXT NOT NULL, cutoff TEXT NOT NULL,
+ PRIMARY KEY(recipient,job_id), FOREIGN KEY(job_id) REFERENCES reports(job_id)
+);
 CREATE TABLE IF NOT EXISTS coverage(
  job_id TEXT PRIMARY KEY, role TEXT NOT NULL, checked_at TEXT NOT NULL, body TEXT NOT NULL
 );
@@ -27,6 +31,7 @@ class Store:
         self.db = sqlite3.connect(path, timeout=10, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.execute("PRAGMA foreign_keys=ON")
         self.db.executescript(SCHEMA)
     def close(self):
         self.db.close()
@@ -67,7 +72,12 @@ class Store:
                 cur = self.db.execute("INSERT OR IGNORE INTO evidence VALUES(?,?,?)", (row["id"],available,json.dumps(row,allow_nan=False)))
                 added += cur.rowcount
             if report is not None:
+                if stamp(report["cutoff"]) > at:
+                    raise ValueError("Report cutoff is in the future")
                 self.db.execute("INSERT INTO reports VALUES(?,?,?)", (job["id"],report["cutoff"],json.dumps(report,allow_nan=False)))
+                if job["role"] == "validator" and not report["synthetic"]:
+                    for recipient in ("crypto", "stocks"):
+                        self.db.execute("INSERT INTO inbox VALUES(?,?,?)", (recipient,job["id"],report["cutoff"]))
             self.db.execute("INSERT INTO coverage VALUES(?,?,?,?)", (job["id"],job["role"],at,json.dumps({"new_records":added,"records":len(rows),"issues":list(errors)})))
             self.db.execute("UPDATE jobs SET status=?,error=? WHERE id=?", ("failed" if errors and not rows and report is None else "done", "; ".join(errors)[:1000] or None, job["id"]))
             if added and follow:
@@ -93,3 +103,10 @@ class Store:
     def latest_report(self):
         row = self.db.execute("SELECT body FROM reports WHERE job_id IN (SELECT id FROM jobs WHERE role='validator') ORDER BY cutoff DESC,job_id DESC LIMIT 1").fetchone()
         return json.loads(row["body"]) if row else None
+
+    def inbox(self, recipient, cutoff):
+        if recipient not in ("crypto","stocks"):
+            raise ValueError("Unknown department")
+        return [dict(job_id=r["job_id"], report=json.loads(r["body"])) for r in self.db.execute(
+            "SELECT i.job_id,r.body FROM inbox i JOIN reports r ON r.job_id=i.job_id WHERE i.recipient=? AND i.cutoff<=? ORDER BY i.cutoff DESC,i.job_id DESC LIMIT 20",
+            (recipient,stamp(cutoff)))]

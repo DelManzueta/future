@@ -55,7 +55,7 @@ def observation(kind, publisher, key, url, payload, received, published=None, sy
     published = stamp(published) if published else None
     if published and published > received:
         raise ValueError("Future-dated observation")
-    return dict(id=digest([kind, publisher, key, payload, synthetic]), kind=kind,
+    return dict(id=digest([kind, publisher, key, payload, synthetic, received if kind in ('market', 'social') else None]), kind=kind,
                 publisher=publisher, source_key=key, url=url, payload=payload,
                 received_at=received, available_at=received, published_at=published,
                 synthetic=synthetic)
